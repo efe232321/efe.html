@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ItemSatış - Online Alışveriş Sitesi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+            display: flex;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            padding: 12px 25px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #f0f0f0;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .header-item {
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-item:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .category {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .category:hover {
+            color: #667eea;
+        }
+
+        .category.active {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .price-filter {
+            margin-top: 20px;
+        }
+
+        .price-filter input {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .products-section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .sort-select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image.img1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .product-image.img2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .product-image.img3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .product-image.img4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .product-image.img5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .product-image.img6 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .product-description {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .stars {
+            color: #ffc107;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .old-price {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .product-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-wishlist {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-wishlist:hover {
+            background: #f0f0f0;
+        }
+
+        .btn-cart {
+            flex: 2;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-cart:hover {
+            background: #764ba2;
+        }
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .header-right {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">🛍</div>
+                <span>ItemSatış</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Ürün ara...">
+                <button>Ara</button>
+            </div>
+            <div class="header-right">
+                <div class="header-item">👤 Hesabım</div>
+                <div class="header-item cart-icon">
+                    🛒 Sepet
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-title">Kategoriler</div>
+                <div class="category active">👕 Giyim</div>
+                <div class="category">👠 Ayakkabı</div>
+                <div class="category">⌚ Aksesuar</div>
+                <div class="category">💻 Elektronik</div>
+                <div class="category">🏠 Ev & Bahçe</div>
+                <div class="category">⚽ Spor</div>
+                <div class="category">📚 Kitaplar</div>
+
+                <div class="price-filter">
+                    <div class="sidebar-title">Fiyat Aralığı</div>
+                    <input type="range" min="0" max="5000" value="2500">
+                    <div style="text-align: center; margin-top: 10px;">
+                        <span style="color: #667eea; font-weight: bold;">₺0 - ₺5000</span>
+                    </div>
+                </div>
+            </aside>
+            <section class="products-section">
+                <div class="filter-bar">
+                    <div><strong>Ürünler (48)</strong></div>
+                    <select class="sort-select">
+                        <option>Sıralama</option>
+                        <option>En Yeniler</option>
+                        <option>Fiyat (Düşükten Yükseğe)</option>
+                        <option>Fiyat (Yüksekten Düşüğe)</option>
+                        <option>En Çok Satılanlar</option>
+                        <option>En Yüksek Puanlar</option>
+                    </select>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image img1">
+                            <div class="product-badge">-20%</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Premium T-Shirt</div>
+                            <div class="product-description">Kaliteli Pamuk Kumaş</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(234)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺79,99</span>
+                                    <div class="old-price">₺99,99</div>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image img2">
+                            <div class="product-badge">-15%</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Spor Ayakkabı</div>
+                            <div class="product-description">Rahat ve Stilish</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span>(156)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺189,99</span>
+                                    <div class="old-price">₺224,99</div>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image img3">
+                            <div class="product-badge">-30%</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Bluetooth Kulaklık</div>
+                            <div class="product-description">Gürültü Engelleme</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(512)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺249,99</span>
+                                    <div class="old-price">₺349,99</div>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image img4">
+                            <div class="product-badge">YENİ</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Smartwatch Pro</div>
+                            <div class="product-description">Fitness Takibi</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(378)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺399,99</span>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image img5">
+                            <div class="product-badge">-25%</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Denim Ceket</div>
+                            <div class="product-description">Klasik Stil</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span>(289)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺139,99</span>
+                                    <div class="old-price">₺184,99</div>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image img6">
+                            <div class="product-badge">-10%</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">USB-C Kablo</div>
+                            <div class="product-description">Hızlı Şarj</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(645)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺19,99</span>
+                                    <div class="old-price">₺24,99</div>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="product-card">
+                        <div class="product-image img1">
+                            <div class="product-badge">-35%</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Yoga Matı</div>
+                            <div class="product-description">Non-Slip Yüzey</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(198)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺59,99</span>
+                                    <div class="old-price">₺94,99</div>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="product-card">
+                        <div class="product-image img2">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Deodorant Seti</div>
+                            <div class="product-description">3 Adet Paket</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span>(445)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺49,99</span>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 9 -->
+                    <div class="product-card">
+                        <div class="product-image img3">
+                            <div class="product-badge">-40%</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">LED Masa Lambası</div>
+                            <div class="product-description">Döndürülebilir Kafa</div>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span>(367)</span>
+                            </div>
+                            <div class="product-price">
+                                <span>
+                                    <span class="current-price">₺89,99</span>
+                                    <div class="old-price">₺149,99</div>
+                                </span>
+                            </div>
+                            <div class="product-footer">
+                                <button class="btn-wishlist">❤️ Wishlist</button>
+                                <button class="btn-cart">Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Hakkımızda</h3>
+                    <ul>
+                        <li><a href="#">Biz Kimiz</a></li>
+                        <li><a href="#">Kariyer</a></li>
+                        <li><a href="#">Basın Odası</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Müşteri Hizmetleri</h3>
+                    <ul>
+                        <li><a href="#">Bize Ulaşın</a></li>
+                        <li><a href="#">SSS</a></li>
+                        <li><a href="#">İade Politikası</a></li>
+                        <li><a href="#">Kargo Takip</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Yasal</h3>
+                    <ul>
+                        <li><a href="#">Kullanım Koşulları</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                        <li><a href="#">Çerez Politikası</a></li>
+                        <li><a href="#">AYEDAŞ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bizi Takip Edin</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ItemSatış. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
